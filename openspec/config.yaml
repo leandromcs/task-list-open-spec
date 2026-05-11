@@ -1,0 +1,27 @@
+schema: spec-driven
+
+context: |
+  Platform: Android Native
+  Language: Kotlin
+  UI Framework: Jetpack Compose
+  Architecture: MVI + Clean Architecture
+  Database: Room (local SQLite)
+  DI: Hilt
+  Layers:
+    - presentation (ViewModels, UI State, Intents)
+    - domain (UseCases, Repository interfaces, Entities)
+    - data (Repository implementations, Room DAOs, Entities)
+  State management: StateFlow + sealed classes for MVI intents/states
+
+rules:
+  proposal:
+    - Identify affected layers (presentation/domain/data)
+    - Include rollback plan
+  specs:
+    - Use Given/When/Then format for scenarios
+  design:
+    - Include data flow diagram (MVI cycle)
+    - Define Room schema when database is involved
+  tasks:
+    - Break down by layer (data → domain → presentation)
+    - Each task must be independently implementable
